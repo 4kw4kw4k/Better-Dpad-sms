@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.28 (Better Dpad)
+
+- Bandeau supérieur restauré et bien visible : hauteur libre avec minimum de 48 dp, titre « Message » en pleine hauteur sans marge verticale débordante, visibilité forcée au démarrage.
+
 ## 0.5.27 (Better Dpad)
 
 - Bandeau supérieur agrandi (44 dp, marges verticales en sp) : le titre n'est plus rogné en haut, même avec une grande police système.

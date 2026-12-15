@@ -114,6 +114,11 @@ class MainActivity : BaseActivity() {
         ThemeManager.applyAccentColor(this)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // The top bar must always be visible on the conversation list.
+        binding.toolbar.visibility = View.VISIBLE
+        binding.tvTitle.visibility = View.VISIBLE
+        binding.searchBar.visibility = View.GONE
+        binding.selectionToolbar.visibility = View.GONE
 
         // Activity Result API for requesting SMS role (Android Q+)
         requestRoleLauncher = registerForActivityResult(

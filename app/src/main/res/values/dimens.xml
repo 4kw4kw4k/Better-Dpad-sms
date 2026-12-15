@@ -7,9 +7,11 @@
          ──────────────────────────────────────────────────────────────────────── -->
 
     <!-- ─── Toolbar / Action Bar ─── -->
-    <dimen name="toolbar_height">34dp</dimen>
+    <dimen name="toolbar_height">44dp</dimen>
     <dimen name="toolbar_button_width">30dp</dimen>
     <dimen name="toolbar_padding_h">4dp</dimen>
+    <!-- sp so the title breathing room grows with the system font scale -->
+    <dimen name="toolbar_title_padding_v">6sp</dimen>
 
     <!-- ─── Conversation List Items ─── -->
     <dimen name="conversation_item_height">58dp</dimen>

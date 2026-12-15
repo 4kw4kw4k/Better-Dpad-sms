@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.27 (Better Dpad)
+
+- Bandeau supérieur agrandi (44 dp, marges verticales en sp) : le titre n'est plus rogné en haut, même avec une grande police système.
+- Le titre du bandeau de la liste des conversations devient « Message » ; le nom de l'application reste Better Dpad dans le lanceur et l'écran À propos.
+
 ## 0.5.26 (Better Dpad)
 
 - Liste des conversations : aperçu du dernier message entièrement visible, hauteur de ligne réelle et marges verticales en sp qui suivent l'échelle de police.

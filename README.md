@@ -38,6 +38,9 @@ Android et ne sont pas perdus.
 - **Liste lisible et dates françaises** : aperçu du dernier message non rogné
   (hauteur de ligne réelle, marges en sp), dates au format français par
   défaut (24 h, jj/mm/aa).
+- **Bandeau supérieur agrandi** : hauteur portée à 44 dp avec marges
+  verticales en sp, titre « Message » entièrement visible sans rognage,
+  même avec une grande police système.
 - **Renommage** : l'application s'appelle Better Dpad (label, notifications,
   écran À propos, dossier des pièces jointes MMS), et le vérificateur de
   mises à jour pointe sur ce dépôt.

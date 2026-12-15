@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Received message bubble: rounded on all corners except bottom-left -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/focus_fill"/>
+            <stroke android:width="@dimen/focus_border_width" android:color="@color/focus_border"/>
+            <corners android:radius="@dimen/bubble_corner_radius"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bubbleReceivedBg"/>
+            <corners android:radius="@dimen/bubble_corner_radius"/>
+        </shape>
+    </item>
+</selector>

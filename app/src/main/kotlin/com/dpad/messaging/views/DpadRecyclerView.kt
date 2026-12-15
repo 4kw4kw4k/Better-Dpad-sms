@@ -1,0 +1,191 @@
+package com.dpad.messaging.views
+
+import android.content.Context
+import android.util.AttributeSet
+import android.view.KeyEvent
+import android.view.View
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
+/**
+ * A RecyclerView subclass with proper D-Pad boundary navigation for dumbphone use.
+ *
+ * Standard RecyclerView absorbs all D-Pad key events even at list boundaries,
+ * leaving focus stuck with no way to reach sibling views (toolbar, compose bar).
+ *
+ * This implementation:
+ *  - Passes FOCUS_UP out of the list when the first item is already visible/focused
+ *  - Passes FOCUS_DOWN out of the list when the last item is already visible/focused
+ *  - Preserves normal intra-list navigation for all other cases
+ */
+class DpadRecyclerView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : RecyclerView(context, attrs, defStyleAttr) {
+
+    /** Called when the user tries to navigate UP past the first item. */
+    var onTopEdgeReached: (() -> Unit)? = null
+
+    /** Called when the user tries to navigate DOWN past the last item. */
+    var onBottomEdgeReached: (() -> Unit)? = null
+
+    /** Optional horizontal exits for lists whose toolbar is above the list. */
+    var onLeftNavigation: (() -> Unit)? = null
+    var onRightNavigation: (() -> Unit)? = null
+
+    /** Keeps UP on the first item instead of falling through to a view above the list. */
+    var consumeUpAtTop: Boolean = false
+
+    override fun focusSearch(focused: View, direction: Int): View? {
+        val lm = layoutManager as? LinearLayoutManager
+
+        if (lm != null) {
+            when (direction) {
+                FOCUS_UP -> {
+                    val firstVisible = lm.findFirstVisibleItemPosition()
+                    val focusedPos = getFocusedAdapterPosition(focused)
+                    if (firstVisible <= 0 && (focusedPos <= 0 || focusedPos == RecyclerView.NO_POSITION)) {
+                        onTopEdgeReached?.invoke()
+                        if (consumeUpAtTop) return focused
+                        // Let the framework find the next focusable view above this RecyclerView
+                        return focusSearchParent(direction)
+                    }
+                }
+                FOCUS_LEFT -> {
+                    onLeftNavigation?.invoke()
+                    if (onLeftNavigation != null) return null
+                }
+                FOCUS_RIGHT -> {
+                    onRightNavigation?.invoke()
+                    if (onRightNavigation != null) return null
+                }
+                FOCUS_DOWN -> {
+                    val itemCount = adapter?.itemCount ?: 0
+                    val lastVisible = lm.findLastVisibleItemPosition()
+                    val focusedPos = getFocusedAdapterPosition(focused)
+                    if (itemCount > 0 && lastVisible >= itemCount - 1 && focusedPos >= itemCount - 1) {
+                        val handled = onBottomEdgeReached
+                        if (handled != null) {
+                            // The callback fully owns focus handling; skip the default
+                            // focus search so it can't override where the callback
+                            // requested (e.g. returning to the compose field).
+                            handled.invoke()
+                            return null
+                        }
+                        return focusSearchParent(direction)
+                    }
+                }
+            }
+        }
+
+        return super.focusSearch(focused, direction)
+    }
+
+    /**
+     * Returns adapter position for any view inside an item (not only direct children).
+     * Prevents ClassCastException when focus lands on nested views with non-RV LayoutParams.
+     */
+    private fun getFocusedAdapterPosition(focused: View): Int {
+        val itemView = findContainingItemView(focused) ?: return RecyclerView.NO_POSITION
+        return getChildAdapterPosition(itemView)
+    }
+
+    /** Requests focus search starting from this RecyclerView's perspective (not from a child). */
+    private fun focusSearchParent(direction: Int): View? {
+        return parent?.let {
+            if (it is View) it.focusSearch(direction) else null
+        }
+    }
+
+    /**
+     * Requests focus on the first visible item.
+     * Use when entering the list from the toolbar (D-Pad DOWN into list).
+     */
+    fun focusFirstItem() {
+        post {
+            if (focusedChild != null) return@post
+            val lm = layoutManager as? LinearLayoutManager ?: return@post
+            val firstPos = lm.findFirstVisibleItemPosition()
+                .takeIf { it != NO_POSITION } ?: 0
+            for (position in firstPos until (adapter?.itemCount ?: 0)) {
+                if (focusItemView(position)) break
+            }
+        }
+    }
+
+    /**
+     * Requests focus on the last visible item.
+     * Use when entering the message list from the compose bar (D-Pad UP into list).
+     */
+    fun focusLastItem() {
+        post {
+            if (focusedChild != null) return@post
+            val itemCount = adapter?.itemCount ?: return@post
+            if (itemCount == 0) return@post
+            scrollToPosition(itemCount - 1)
+            post {
+                if (focusedChild == null) {
+                    for (position in itemCount - 1 downTo 0) {
+                        if (focusItemView(position)) break
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Scrolls to and focuses the item at [position].
+     * Skips focus restoration if the user has already navigated during the layout delay.
+     */
+    fun focusItem(position: Int) {
+        if (position < 0) return
+        scrollToPosition(position)
+        post {
+            if (focusedChild == null) {
+                focusItemView(position)
+            }
+        }
+    }
+
+    /** Focuses the actual message bubble, not the non-focusable item wrapper. */
+    private fun focusItemView(position: Int): Boolean {
+        val itemView = findViewHolderForAdapterPosition(position)?.itemView ?: return false
+        return findFocusableDescendant(itemView)?.requestFocus() == true
+    }
+
+    private fun findFocusableDescendant(view: View): View? {
+        if (view.isShown && view.isFocusable && view.isEnabled) return view
+        if (view is android.view.ViewGroup) {
+            for (index in 0 until view.childCount) {
+                findFocusableDescendant(view.getChildAt(index))?.let { return it }
+            }
+        }
+        return null
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        // A focused item taller than the viewport (long message bubble) is
+        // scrolled line by line before focus is allowed to leave it, so the
+        // whole message stays readable with the D-pad.
+        if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN || keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+            val child = focusedChild
+            if (child != null && child.height > height - paddingTop - paddingBottom) {
+                val step = (height / 4).coerceAtLeast(1)
+                if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN && child.bottom > height - paddingBottom) {
+                    scrollBy(0, minOf(step, child.bottom - (height - paddingBottom)))
+                    return true
+                }
+                if (keyCode == KeyEvent.KEYCODE_DPAD_UP && child.top < paddingTop) {
+                    scrollBy(0, -minOf(step, paddingTop - child.top))
+                    return true
+                }
+            }
+        }
+        // Allow ENTER / DPAD_CENTER to trigger click on the focused child
+        if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER) {
+            return focusedChild?.performClick() == true || super.onKeyDown(keyCode, event)
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+}

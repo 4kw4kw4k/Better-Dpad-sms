@@ -1,0 +1,2 @@
+- Use the D-pad to select phone numbers and web links in your messages.
+- Choose whether to call a number, text it, or save it to your contacts.

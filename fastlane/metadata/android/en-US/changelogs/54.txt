@@ -1,0 +1,3 @@
+- Fixed Verizon voice messages that arrived as audio the phone could not play.
+- Improved MMS sending and receiving on Verizon phones.
+- Other carriers still use the normal Android MMS path.

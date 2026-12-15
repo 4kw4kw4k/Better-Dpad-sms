@@ -1,0 +1,3 @@
+- Fixed a crash when opening the menu next to a conversation, including on DumberOS.
+- Contact names now appear more reliably for contacts synced with apps such as DavX5.
+- Contact names refresh after your contacts finish syncing.

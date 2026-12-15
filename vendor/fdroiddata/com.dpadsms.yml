@@ -1,0 +1,333 @@
+Categories:
+  - Phone & SMS
+License: MIT
+AuthorName: jbriones95
+AuthorEmail: thedumbphoneshow@gmail.com
+SourceCode: https://github.com/jbriones95/DPAD-Messaging
+IssueTracker: https://github.com/jbriones95/DPAD-Messaging/issues
+
+AutoName: DPAD Messaging
+
+RepoType: git
+Repo: https://github.com/jbriones95/DPAD-Messaging
+Binaries: https://github.com/jbriones95/DPAD-Messaging/releases/download/v%v/app-release.apk
+AllowedAPKSigningKeys: c7eeb6b0a8089ead8ff786af45ffc545f4c4f7be38dd62655e42843eec91ed6e
+
+Builds:
+  - versionName: 0.5.24
+    versionCode: 10525000
+    commit: fddb5959a5540cf5612f677fdc78d6e832eeb820
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.23
+    versionCode: 10524000
+    commit: 7dcd0761776f4029eaf9b188cde62960c3f6e2ba
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.22
+    versionCode: 10523000
+    commit: b02983bfa2008ffe47593e0de7af1ab1f523a6d5
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.21
+    versionCode: 10522000
+    commit: 6045bf885159ba71cd52dfba0150a970073555dc
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.20
+    versionCode: 10521000
+    commit: 13db775b22208597582725e4f11419aade67ba37
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.19
+    versionCode: 10520000
+    commit: 1b234921200a4ed32e2d20b5a2b3761e3f12eade
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.18
+    versionCode: 10519000
+    commit: f8d9608a2b8101a623e70fe5f513de76f630213c
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.17.1
+    versionCode: 10518000
+    commit: 891161f161ce02ae0308fd3810d6d480cea10dfb
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.17
+    versionCode: 10517000
+    commit: cdef8419368d5db3d255bd813b57f3d158e66d58
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.16
+    versionCode: 10516000
+    commit: 57684245bcfcbf4236ade93506230869ef70b056
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.15
+    versionCode: 10515000
+    commit: 4e6782bf7f545de57af7a90255dcf0f7a08dccfc
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.14
+    versionCode: 10514000
+    commit: df712032261bacb51f6d1094c40f7b67807bac33
+    subdir: app
+    ndk: 30.0.16248370
+    prebuild:
+      - rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+    gradle:
+      - yes
+  - versionName: 0.5.13
+    versionCode: 10513000
+    commit: 002a0a53601ada4b50e01bdbd88326915a53f77f
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.12
+    versionCode: 10512000
+    commit: 5340154bedf2ce12afe0c437fbe350104e8385a6
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.11
+    versionCode: 10511000
+    commit: e27342c66f7f3de18d3419020268578bc5039c3f
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.10
+    versionCode: 10510000
+    commit: d432fa67abbd190203b79c1ef02e5e1d8ed92752
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.9.1
+    versionCode: 1059001
+    commit: ff3d7048f604aa2fda0691cb5d9a96b3ab85248a
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.9
+    versionCode: 1059000
+    commit: c0dd232819da131eebb026339ceb0a90b4c3eec4
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.8
+    versionCode: 1058000
+    commit: d734b15adbee5e8be2237bab2efbe3014cb94ad3
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.7
+    versionCode: 1057000
+    commit: a34c772df896e2cf9e24d034c3e9a740a53e721d
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.6
+    versionCode: 1056000
+    commit: 178997060bae3ca5b46aa9f446a3fdf5405b9ff7
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.5
+    versionCode: 1055000
+    commit: f3a51f9
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.4
+    versionCode: 1054000
+    commit: 9b42d01
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.3
+    versionCode: 1053000
+    commit: 6598d49
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.2
+    versionCode: 1052000
+    commit: be6cad8
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.1
+    versionCode: 1051000
+    commit: a60068c
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.5.0
+    versionCode: 1050000
+    commit: 7e26e48
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.9
+    versionCode: 1049000
+    commit: 8ee219c
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.8
+    versionCode: 1048000
+    commit: 7dc84fef545d1e3931b9da646fee7190cd5b495c
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.7
+    versionCode: 1047000
+    commit: 10e04cd85a0e6701f43d78c16f6deac0f4703221
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.6
+    versionCode: 1046000
+    commit: a920b5822a316d83503224fe1d0afc336877658f
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.5
+    versionCode: 45
+    commit: cd1ed65
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.4
+    versionCode: 44
+    commit: 90bb7abdc303fa73dbf5dd75cd2b8e68d19ccea4
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.3
+    versionCode: 43
+    commit: b52b3105ebdd1bd307820f125f4069674b9133d1
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.4.1
+    versionCode: 41
+    commit: 1ff1cb68669974dd221f0042fe1d89be59fe3934
+    subdir: app
+    gradle:
+      - yes
+    srclibs:
+      - mmslib@f84b010dcbffeaff28c32391680da25eef6ab4ba
+    prebuild:
+      - mkdir -p ../vendor
+      - rm -rf ../vendor/mmslib
+      - cp -r $$mmslib$$ ../vendor/mmslib
+  - versionName: 0.4
+    versionCode: 40
+    commit: 05bb7cb7e1dd57cda07f06b7ebb33532cc8762bc
+    subdir: app
+    gradle:
+      - yes
+    srclibs:
+      - mmslib@f84b010dcbffeaff28c32391680da25eef6ab4ba
+    prebuild:
+      - mkdir -p ../vendor
+      - rm -rf ../vendor/mmslib
+      - cp -r $$mmslib$$ ../vendor/mmslib
+  - versionName: 0.3.9
+    versionCode: 39
+    commit: ebecdffe3a9a774395af3417d7293f1fcc7e3c25
+    subdir: app
+    gradle:
+      - yes
+    srclibs:
+      - mmslib@f84b010dcbffeaff28c32391680da25eef6ab4ba
+    prebuild:
+      - mkdir -p ../vendor
+      - rm -rf ../vendor/mmslib
+      - cp -r $$mmslib$$ ../vendor/mmslib
+  - versionName: 0.3.8
+    versionCode: 38
+    commit: e30da96d1e0345b44dd1ddd1a4dff4fee19069d4
+    subdir: app
+    gradle:
+      - yes
+    srclibs:
+      - mmslib@f84b010dcbffeaff28c32391680da25eef6ab4ba
+    prebuild:
+      - mkdir -p ../vendor
+      - rm -rf ../vendor/mmslib
+      - cp -r $$mmslib$$ ../vendor/mmslib
+  - versionName: 0.3.7
+    versionCode: 37
+    commit: dad6e3f116727186309aead8be82fb72f1c8be76
+    subdir: app
+    gradle:
+      - yes
+    srclibs:
+      - mmslib@f84b010dcbffeaff28c32391680da25eef6ab4ba
+    prebuild:
+      - mkdir -p ../vendor
+      - rm -rf ../vendor/mmslib
+      - cp -r $$mmslib$$ ../vendor/mmslib
+  - versionName: 0.3.6
+    versionCode: 36
+    commit: 0f1cd348de83a946861f4e239c5eac889af6663a
+    subdir: app
+    gradle:
+      - yes
+    srclibs:
+      - mmslib@f84b010dcbffeaff28c32391680da25eef6ab4ba
+    prebuild:
+      - mkdir -p ../vendor
+      - rm -rf ../vendor/mmslib
+      - cp -r $$mmslib$$ ../vendor/mmslib
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v\d+\.\d+\.\d+(\.\d+)?$
+CurrentVersion: 0.5.24
+CurrentVersionCode: 10525000

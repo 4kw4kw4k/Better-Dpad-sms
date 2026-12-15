@@ -4,7 +4,7 @@ Application de SMS/MMS pensée pour les téléphones à clavier physique et
 D-pad, sans écran tactile : petit écran, navigation aux flèches et touche OK,
 une seule main.
 
-Dépôt : https://github.com/4kw4kw4k/better-dpad-sms
+Dépôt : https://github.com/4kw4kw4k/Better-Dpad-sms
 
 ## Origine et crédit
 
@@ -35,6 +35,9 @@ Android et ne sont pas perdus.
   numéro (`+33…`, `0033…`, `06…`). La liste des conversations est enrichie
   progressivement par lots, les plus récentes d'abord, et le titre d'une
   conversation s'affiche immédiatement.
+- **Liste lisible et dates françaises** : aperçu du dernier message non rogné
+  (hauteur de ligne réelle, marges en sp), dates au format français par
+  défaut (24 h, jj/mm/aa).
 - **Renommage** : l'application s'appelle Better Dpad (label, notifications,
   écran À propos, dossier des pièces jointes MMS), et le vérificateur de
   mises à jour pointe sur ce dépôt.

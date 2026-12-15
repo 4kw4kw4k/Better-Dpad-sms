@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.26 (Better Dpad)
+
+- Liste des conversations : aperçu du dernier message entièrement visible, hauteur de ligne réelle et marges verticales en sp qui suivent l'échelle de police.
+- Dates et heures en français par défaut : 24 h, jj/mm/aa, jours abrégés français, dans la liste et la conversation.
+
 ## 0.5.25 (Better Dpad)
 
 - Fork renommé Better Dpad, d'après DPAD Messaging de jbriones95 (MIT).

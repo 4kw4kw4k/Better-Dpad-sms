@@ -112,13 +112,13 @@ class ThreadAdapter(
             SimpleDateFormat("h:mm a", Locale.getDefault())
         }
         private val timeFormat24h by lazy {
-            SimpleDateFormat("HH:mm", Locale.getDefault())
+            SimpleDateFormat("HH:mm", Locale.FRANCE)
         }
         private val dayNameFormat by lazy {
-            SimpleDateFormat("EEEE", Locale.getDefault())
+            SimpleDateFormat("EEEE", Locale.FRANCE)
         }
         private val fullDateFormat by lazy {
-            SimpleDateFormat("MMMM d, yyyy", Locale.getDefault())
+            SimpleDateFormat("d MMMM yyyy", Locale.FRANCE)
         }
     }
 

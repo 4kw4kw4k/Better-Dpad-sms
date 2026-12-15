@@ -54,7 +54,7 @@
             android:layout_weight="1"
              android:ellipsize="end"
              android:focusable="false"
-             android:includeFontPadding="false"
+             android:includeFontPadding="true"
              android:maxLines="2"
             android:paddingStart="@dimen/padding_small"
             android:paddingEnd="@dimen/padding_small"

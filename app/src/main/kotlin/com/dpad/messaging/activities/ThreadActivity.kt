@@ -1476,7 +1476,7 @@ class ThreadActivity : BaseActivity() {
             binding.btnSchedule.alpha = 0.85f
             return
         }
-        val formatted = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(millis)
+        val formatted = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Locale.FRANCE).format(millis)
         binding.tvScheduledTime.text = getString(R.string.scheduled_for, formatted)
         binding.tvScheduledTime.visibility = View.VISIBLE
         binding.btnSchedule.alpha = 1f
@@ -1528,7 +1528,7 @@ class ThreadActivity : BaseActivity() {
 
         fun refreshFields() {
             val use24h = Prefs.get().timeFormat == Prefs.TIME_FORMAT_24H
-            val monthName = java.text.DateFormatSymbols.getInstance().months[calendar.get(Calendar.MONTH)]
+            val monthName = java.text.DateFormatSymbols.getInstance(Locale.FRANCE).months[calendar.get(Calendar.MONTH)]
             tvYear.text = calendar.get(Calendar.YEAR).toString()
             tvMonth.text = monthName
             tvDay.text = calendar.get(Calendar.DAY_OF_MONTH).toString()
@@ -1545,7 +1545,7 @@ class ThreadActivity : BaseActivity() {
                 )
             }
             tvMinute.text = String.format(java.util.Locale.getDefault(), "%02d", calendar.get(Calendar.MINUTE))
-            tvPreview.text = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+            tvPreview.text = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale.FRANCE)
                 .format(calendar.timeInMillis)
         }
 

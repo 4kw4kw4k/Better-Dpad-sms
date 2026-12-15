@@ -110,11 +110,11 @@ class RecycleBinAdapter(
                         Locale.getDefault()
                     ).format(Date(timestamp))
                 diffDays(now, msg) < 7 ->
-                    SimpleDateFormat("EEE", Locale.getDefault()).format(Date(timestamp))
+                    SimpleDateFormat("EEE", Locale.FRANCE).format(Date(timestamp))
                 else ->
                     SimpleDateFormat(
-                        if (prefs.dateFormat == Prefs.DATE_FORMAT_DMY) "dd.MM.yy" else "MM/dd/yy",
-                        Locale.getDefault()
+                        if (prefs.dateFormat == Prefs.DATE_FORMAT_DMY) "dd/MM/yy" else "MM/dd/yy",
+                        Locale.FRANCE
                     ).format(Date(timestamp))
             }
         }

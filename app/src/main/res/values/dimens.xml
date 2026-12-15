@@ -12,11 +12,13 @@
     <dimen name="toolbar_padding_h">4dp</dimen>
 
     <!-- ─── Conversation List Items ─── -->
-    <dimen name="conversation_item_height">50dp</dimen>
+    <dimen name="conversation_item_height">58dp</dimen>
     <dimen name="avatar_size">28dp</dimen>
     <dimen name="avatar_text_size">12sp</dimen>
     <dimen name="conversation_padding_h">6dp</dimen>
-    <dimen name="conversation_padding_v">4dp</dimen>
+    <dimen name="conversation_padding_v">2dp</dimen>
+    <!-- sp so vertical breathing room grows with the system font scale -->
+    <dimen name="conversation_padding_v_inner">6sp</dimen>
     <dimen name="unread_badge_size">18dp</dimen>
     <dimen name="unread_badge_text_size">10sp</dimen>
 

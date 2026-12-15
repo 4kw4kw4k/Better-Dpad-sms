@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Used by FileProvider to share MMS PDU cache files with SmsManager -->
+    <cache-path name="mms_pdu" path="mms_pdu/" />
+    <cache-path name="camera_capture" path="camera_capture/" />
+    <cache-path name="updates" path="updates/" />
+    <cache-path name="mms_share" path="mms_share/" />
+    <files-path name="voice_messages" path="voice_messages/" />
+    <files-path name="camera_files" path="camera_capture/" />
+</paths>
